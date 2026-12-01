@@ -1,11 +1,16 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Fira+Code:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap");
 @import "tailwindcss";
 
 /* ─── Base ─────────────────────────────────────────────── */
 html {
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", "IBM Plex Sans Arabic", sans-serif;
   direction: ltr;
   scroll-behavior: smooth;
+}
+
+:lang(ar),
+.font-arabic {
+  font-family: "IBM Plex Sans Arabic", "Inter", sans-serif;
 }
 
 #root {
