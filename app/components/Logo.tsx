@@ -1,5 +1,4 @@
 import { Link } from "react-router";
-import { profile } from "../profile";
 
 export interface LogoProps {
   variant?: "light" | "dark";
@@ -10,7 +9,7 @@ export interface LogoProps {
 
 /**
  * Geometric Squircle Mark with Code Brackets `< >`,
- * Central Yellow/Amber Neural Node, and Vertical Connector Line
+ * Central Amber Node, and Vertical Connector Line (Solid Palette, No Gradients)
  */
 function BrandMark({
   variant = "light",
@@ -35,27 +34,6 @@ function BrandMark({
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      <defs>
-        {/* Violet/Indigo Gradient for Brackets */}
-        <linearGradient id={`mark-grad-${variant}`} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#6366F1" />
-          <stop offset="50%" stopColor="#8B5CF6" />
-          <stop offset="100%" stopColor="#A855F7" />
-        </linearGradient>
-
-        {/* Amber / Gold Accent Gradient for Central Node */}
-        <linearGradient id={`mark-accent-${variant}`} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#FBBF24" />
-          <stop offset="100%" stopColor="#F59E0B" />
-        </linearGradient>
-
-        {/* Soft Contrast Background */}
-        <linearGradient id={`mark-bg-${variant}`} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor={isDark ? "#1E1B4B" : "#EEF2FF"} />
-          <stop offset="100%" stopColor={isDark ? "#0F172A" : "#F5F3FF"} />
-        </linearGradient>
-      </defs>
-
       {/* Squircle Badge Container */}
       <rect
         x="1"
@@ -63,15 +41,15 @@ function BrandMark({
         width="34"
         height="34"
         rx="10"
-        fill={`url(#mark-bg-${variant})`}
-        stroke={isDark ? "rgba(139, 92, 246, 0.45)" : "rgba(99, 102, 241, 0.25)"}
+        fill={isDark ? "#0F172A" : "#F0FDFA"}
+        stroke={isDark ? "#334155" : "#99F6E4"}
         strokeWidth="1.5"
       />
 
       {/* Left Code Bracket `<` */}
       <path
         d="M 13 11 L 8.5 18 L 13 25"
-        stroke={`url(#mark-grad-${variant})`}
+        stroke={isDark ? "#5EEAD4" : "#0F766E"}
         strokeWidth="2.5"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -80,7 +58,7 @@ function BrandMark({
       {/* Right Code Bracket `>` */}
       <path
         d="M 23 11 L 27.5 18 L 23 25"
-        stroke={`url(#mark-grad-${variant})`}
+        stroke={isDark ? "#5EEAD4" : "#0F766E"}
         strokeWidth="2.5"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -92,7 +70,7 @@ function BrandMark({
         y1="11"
         x2="18"
         y2="15"
-        stroke={isDark ? "#A78BFA" : "#818CF8"}
+        stroke={isDark ? "#94A3B8" : "#64748B"}
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeDasharray="1 2"
@@ -104,24 +82,21 @@ function BrandMark({
         y1="21"
         x2="18"
         y2="25"
-        stroke={isDark ? "#A78BFA" : "#818CF8"}
+        stroke={isDark ? "#94A3B8" : "#64748B"}
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeDasharray="1 2"
       />
 
-      {/* Central Yellow/Amber Circle Node */}
-      <circle cx="18" cy="18" r="3.2" fill={`url(#mark-accent-${variant})`} />
+      {/* Central Amber Circle Node */}
+      <circle cx="18" cy="18" r="3.2" fill="#F59E0B" />
       <circle cx="18" cy="18" r="1.2" fill="#FFFFFF" />
     </svg>
   );
 }
 
 /**
- * Unified Bold Violet/Indigo Wordmark for "Salama Web":
- * - Both "Salama" and "Web" share the exact vibrant violet/indigo gradient
- * - "Web" is bold and heavy matching "Salama"
- * - Clean, pure wordmark with NO traces, underlines, or top circles
+ * Wordmark for "Salama Web" using solid teal + slate colors
  */
 function UnifiedWordmark({
   variant = "light",
@@ -146,36 +121,27 @@ function UnifiedWordmark({
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      <defs>
-        {/* Exact Shared Violet/Indigo Gradient for both "Salama" and "Web" */}
-        <linearGradient id={`wordmark-indigo-grad-${variant}`} x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor={isDark ? "#818CF8" : "#4F46E5"} />
-          <stop offset="50%" stopColor={isDark ? "#A78BFA" : "#7C3AED"} />
-          <stop offset="100%" stopColor={isDark ? "#C084FC" : "#9333EA"} />
-        </linearGradient>
-      </defs>
-
-      {/* "Salama" - Bold, heavy violet/indigo */}
+      {/* "Salama" */}
       <text
         x="0"
         y="22"
-        fill={`url(#wordmark-indigo-grad-${variant})`}
+        fill={isDark ? "#5EEAD4" : "#0F766E"}
         fontSize="21"
-        fontWeight="800"
-        fontFamily="system-ui, -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif"
+        fontWeight="700"
+        fontFamily="'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif"
         letterSpacing="-0.035em"
       >
         Salama
       </text>
 
-      {/* "Web" - Equally bold and heavy (fontWeight 800) in the exact same violet/indigo color */}
+      {/* "Web" */}
       <text
-        x="80"
+        x="78"
         y="22"
-        fill={`url(#wordmark-indigo-grad-${variant})`}
+        fill={isDark ? "#F8FAFC" : "#0F172A"}
         fontSize="21"
-        fontWeight="800"
-        fontFamily="system-ui, -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif"
+        fontWeight="700"
+        fontFamily="'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif"
         letterSpacing="-0.03em"
       >
         Web

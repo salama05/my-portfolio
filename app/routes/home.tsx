@@ -1,7 +1,17 @@
 import { useEffect } from "react";
+import { Badge } from "../components/Badge";
 import { Button } from "../components/Button";
-import { Navbar } from "../components/Navbar";
+import { Card } from "../components/Card";
 import { Footer } from "../components/Footer";
+import {
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  GitHubIcon,
+  IconTile,
+  ProjectIcon,
+  SkillCategoryIcon,
+} from "../components/Icons";
+import { Navbar } from "../components/Navbar";
 import { profile } from "../profile";
 
 export function meta() {
@@ -15,37 +25,12 @@ export function meta() {
   ];
 }
 
-// Skill category color map
-const categoryColorMap: Record<string, { pill: string; header: string; dot: string }> = {
-  indigo: {
-    pill: "bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 hover:border-indigo-400",
-    header: "text-indigo-600",
-    dot: "bg-indigo-500",
-  },
-  violet: {
-    pill: "bg-violet-50 text-violet-700 border border-violet-200 hover:bg-violet-100 hover:border-violet-400",
-    header: "text-violet-600",
-    dot: "bg-violet-500",
-  },
-  purple: {
-    pill: "bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100 hover:border-purple-400",
-    header: "text-purple-600",
-    dot: "bg-purple-500",
-  },
-  fuchsia: {
-    pill: "bg-fuchsia-50 text-fuchsia-700 border border-fuchsia-200 hover:bg-fuchsia-100 hover:border-fuchsia-400",
-    header: "text-fuchsia-600",
-    dot: "bg-fuchsia-500",
-  },
-};
-
 export default function Home() {
   useEffect(() => {
     const reduceMotion =
       window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // Scroll reveal
     const revealElements = Array.from(
       document.querySelectorAll<HTMLElement>(".reveal-init")
     );
@@ -66,7 +51,6 @@ export default function Home() {
       revealElements.forEach((el) => observer.observe(el));
     }
 
-    // Parallax
     const parallaxNodes = Array.from(
       document.querySelectorAll<HTMLElement>("[data-parallax]")
     );
@@ -93,26 +77,25 @@ export default function Home() {
       <Navbar />
 
       {/* ─── Hero Section ─────────────────────────────────── */}
-      <section className="pt-32 pb-24 gradient-primary relative overflow-hidden" aria-label="Introduction">
-        {/* Background decoration */}
+      <section className="pt-32 pb-24 hero-surface relative overflow-hidden" aria-label="Introduction">
         <div className="absolute inset-0 opacity-10" aria-hidden="true">
           <div
             data-parallax="0.06"
-            className="absolute top-10 left-10 w-20 h-20 bg-white rounded-full animate-pulse-slow"
+            className="absolute top-10 start-10 w-20 h-20 bg-white rounded-full animate-pulse-slow"
           />
           <div
             data-parallax="0.1"
-            className="absolute top-40 right-20 w-16 h-16 bg-white rounded-full animate-pulse-slow"
+            className="absolute top-40 end-20 w-16 h-16 bg-white rounded-full animate-pulse-slow"
             style={{ animationDelay: "1s" }}
           />
           <div
             data-parallax="0.08"
-            className="absolute bottom-20 left-1/4 w-12 h-12 bg-white rounded-full animate-pulse-slow"
+            className="absolute bottom-20 start-1/4 w-12 h-12 bg-white rounded-full animate-pulse-slow"
             style={{ animationDelay: "2s" }}
           />
           <div
             data-parallax="0.05"
-            className="absolute top-1/2 right-1/3 w-8 h-8 bg-white rounded-full animate-pulse-slow"
+            className="absolute top-1/2 end-1/3 w-8 h-8 bg-white rounded-full animate-pulse-slow"
             style={{ animationDelay: "0.5s" }}
           />
         </div>
@@ -120,20 +103,21 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="text-center max-w-4xl mx-auto">
             <div className="reveal-init">
-              {/* Availability badge */}
-              <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 rounded-full px-4 py-1.5 mb-8">
-                <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" aria-hidden="true" />
-                <span className="text-white/90 text-sm font-medium">Available for new projects</span>
+              <div className="mb-8 flex justify-center">
+                <Badge variant="dark" className="px-4 py-1.5 text-sm">
+                  <span className="w-2 h-2 rounded-full bg-primary-muted animate-pulse" aria-hidden="true" />
+                  <span>Available for new projects</span>
+                </Badge>
               </div>
 
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-5 leading-tight">
-                Hello, I'm{" "}
-                <span className="text-yellow-300">{profile.name}</span>
+              <h1 className="heading-1 text-white mb-5">
+                Hello, I&apos;m{" "}
+                <span className="text-accent">{profile.name}</span>
               </h1>
-              <h2 className="text-xl md:text-2xl lg:text-3xl text-blue-100 mb-7 font-light tracking-wide">
+              <p className="text-xl md:text-2xl text-slate-300 mb-7 font-medium">
                 {profile.role}
-              </h2>
-              <p className="text-lg text-blue-100/90 mb-12 max-w-2xl mx-auto leading-relaxed">
+              </p>
+              <p className="text-base sm:text-lg text-slate-400 mb-12 max-w-2xl mx-auto leading-relaxed">
                 {profile.tagline}
               </p>
             </div>
@@ -151,48 +135,44 @@ export default function Home() {
       </section>
 
       {/* ─── Technical Skills Section ─────────────────────── */}
-      <section className="py-24 bg-gradient-to-br from-gray-50 to-blue-50" aria-labelledby="skills-heading">
+      <section className="py-24 bg-slate-50" aria-labelledby="skills-heading">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 reveal-init">
-            <h2 id="skills-heading" className="text-4xl font-bold gradient-text mb-4">
+            <span className="text-xs font-semibold uppercase tracking-widest text-primary">
+              Stack &amp; Tooling
+            </span>
+            <h2 id="skills-heading" className="heading-2 text-slate-900 mt-1 mb-4">
               Technical Expertise
             </h2>
-            <p className="text-gray-500 text-lg max-w-xl mx-auto">
+            <p className="text-slate-600 text-base sm:text-lg max-w-xl mx-auto">
               A curated toolkit across the full modern stack — from pixel to production AI.
             </p>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {profile.skills.categories.map((category, catIdx) => {
-              const colors = categoryColorMap[category.color] ?? categoryColorMap["indigo"];
-              return (
-                <div
-                  key={category.label}
-                  className="skill-category-card reveal-init"
-                  style={{ transitionDelay: `${catIdx * 80}ms` }}
-                >
-                  {/* Category header */}
-                  <div className="flex items-center gap-2 mb-5">
-                    <span className={`w-2.5 h-2.5 rounded-full ${colors.dot}`} aria-hidden="true" />
-                    <span className="text-lg" aria-hidden="true">{category.icon}</span>
-                    <h3 className={`font-bold text-sm uppercase tracking-wider ${colors.header}`}>
-                      {category.label}
-                    </h3>
-                  </div>
-                  {/* Pills */}
-                  <div className="flex flex-wrap gap-2">
-                    {category.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className={`skill-pill ${colors.pill}`}
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
+            {profile.skills.categories.map((category, catIdx) => (
+              <Card
+                key={category.label}
+                className="reveal-init h-full flex flex-col"
+                style={{ transitionDelay: `${catIdx * 80}ms` }}
+              >
+                <div className="flex items-center gap-3 mb-5">
+                  <IconTile variant="primary">
+                    <SkillCategoryIcon id={category.id} size={20} />
+                  </IconTile>
+                  <h3 className="heading-3 text-slate-900">
+                    {category.label}
+                  </h3>
                 </div>
-              );
-            })}
+                <div className="flex flex-wrap gap-2">
+                  {category.skills.map((skill) => (
+                    <Badge key={skill} variant="default">
+                      {skill}
+                    </Badge>
+                  ))}
+                </div>
+              </Card>
+            ))}
           </div>
         </div>
       </section>
@@ -201,118 +181,107 @@ export default function Home() {
       <section className="py-24 bg-white" aria-labelledby="projects-heading">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 reveal-init">
-            <h2 id="projects-heading" className="text-4xl font-bold gradient-text mb-4">
+            <span className="text-xs font-semibold uppercase tracking-widest text-primary">
+              Selected Work
+            </span>
+            <h2 id="projects-heading" className="heading-2 text-slate-900 mt-1 mb-4">
               Featured Projects
             </h2>
-            <p className="text-gray-500 text-lg max-w-xl mx-auto">
-              Flagship systems I've architected and shipped — from SaaS platforms to production AI pipelines.
+            <p className="text-slate-600 text-base sm:text-lg max-w-xl mx-auto">
+              Flagship systems I&apos;ve architected and shipped — from SaaS platforms to production AI pipelines.
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
             {profile.featuredProjects.map((project, idx) => (
-              <article
+              <Card
                 key={project.id}
-                className="project-card reveal-init group"
+                as="article"
+                padding="none"
+                className="reveal-init group h-full overflow-hidden flex flex-col"
                 style={{ transitionDelay: `${idx * 100}ms` }}
               >
-                {/* Card header */}
-                <div className="project-card-header">
-                  <span className="text-5xl" role="img" aria-label={project.title}>
-                    {project.emoji}
-                  </span>
+                <div className="p-6 bg-slate-50 border-b border-slate-200 flex items-center justify-center group-hover:bg-primary-light/60 transition-colors duration-200">
+                  <IconTile variant="primary">
+                    <ProjectIcon id={project.id} size={20} />
+                  </IconTile>
                 </div>
 
-                {/* Card body */}
                 <div className="p-7 flex flex-col flex-1">
-                  <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:gradient-text transition-all duration-300">
+                  <h3 className="heading-3 text-slate-900 mb-3 group-hover:text-primary transition-colors duration-200">
                     {project.title}
                   </h3>
-                  <p className="text-gray-600 text-sm leading-relaxed mb-5 flex-1">
+                  <p className="text-slate-600 text-sm leading-relaxed mb-5 flex-1">
                     {project.impact}
                   </p>
 
-                  {/* Tech tags */}
                   <div className="flex flex-wrap gap-1.5 mb-6">
                     {project.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2.5 py-1 bg-gradient-to-r from-indigo-50 to-purple-50 text-indigo-700 rounded-full text-xs font-medium border border-indigo-100"
-                      >
+                      <Badge key={tech} variant="default">
                         {tech}
-                      </span>
+                      </Badge>
                     ))}
                   </div>
 
-                  {/* Actions */}
                   {(project.liveUrl || project.sourceUrl) && (
-                    <div className="flex gap-3 pt-3 border-t border-gray-100 mt-auto">
+                    <div className="flex flex-wrap gap-3 pt-4 border-t border-slate-100 mt-auto">
                       {project.liveUrl && (
-                        <a
+                        <Button
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="btn-primary flex-1 w-full text-sm py-2.5 text-center hover-glow inline-flex items-center justify-center gap-1.5"
-                          aria-label={`Live demo of ${project.title}`}
+                          size="md"
+                          color="primary"
+                          className="flex-1"
+                          ariaLabel={`Live demo of ${project.title}`}
                         >
                           <span>Live Demo</span>
-                          <span aria-hidden="true" className="text-xs">↗</span>
-                        </a>
+                          <ArrowUpRightIcon size={16} />
+                        </Button>
                       )}
                       {project.sourceUrl && (
-                        <a
+                        <Button
                           href={project.sourceUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="btn-outline flex-1 w-full text-sm py-2.5 text-center inline-flex items-center justify-center gap-1.5"
-                          aria-label={`GitHub repository for ${project.title}`}
+                          size="md"
+                          variant="outline"
+                          className="flex-1"
+                          ariaLabel={`GitHub repository for ${project.title}`}
                         >
-                          <svg className="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                          </svg>
+                          <GitHubIcon size={16} />
                           <span>GitHub Repo</span>
-                          <span aria-hidden="true" className="text-xs">↗</span>
-                        </a>
+                          <ArrowUpRightIcon size={16} />
+                        </Button>
                       )}
                     </div>
                   )}
                 </div>
-              </article>
+              </Card>
             ))}
           </div>
 
           <div className="text-center mt-12 reveal-init">
             <Button to="/portfolio" color="primary" variant="filled" size="md">
-              View All Projects →
+              <span>View All Projects</span>
+              <ArrowRightIcon size={16} />
             </Button>
           </div>
         </div>
       </section>
 
       {/* ─── CTA Section ──────────────────────────────────── */}
-      <section className="py-24 gradient-secondary relative overflow-hidden" aria-label="Call to action">
-        <div className="absolute inset-0 opacity-10" aria-hidden="true">
-          <div
-            data-parallax="0.07"
-            className="absolute top-10 right-10 w-24 h-24 bg-white rounded-full animate-pulse-slow"
-          />
-          <div
-            data-parallax="0.12"
-            className="absolute bottom-10 left-10 w-16 h-16 bg-white rounded-full animate-pulse-slow"
-            style={{ animationDelay: "1.5s" }}
-          />
-        </div>
-
+      <section className="py-24 cta-surface relative overflow-hidden" aria-label="Call to action">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
           <div className="reveal-init max-w-3xl mx-auto">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+            <h2 className="heading-2 text-white mb-6">
               Got a project in mind?
             </h2>
-            <p className="text-xl text-pink-100 mb-10 leading-relaxed">
-              Whether it's a web app, an AI agent system, or a complex SaaS platform — let's build something remarkable together.
+            <p className="text-lg sm:text-xl text-slate-300 mb-10 leading-relaxed">
+              Whether it&apos;s a web app, an AI agent system, or a complex SaaS platform — let&apos;s build something remarkable together.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <Button to="/contact" color="white" size="lg" ariaLabel="Start a project">
+              <Button to="/contact" color="amber" size="lg" ariaLabel="Start a project">
                 Start Your Project
               </Button>
               <Button to="/services" variant="outline" color="outline-white" size="lg" ariaLabel="View services">

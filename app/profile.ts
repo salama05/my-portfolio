@@ -6,7 +6,7 @@ export interface ProjectItem {
   title: string;
   description: string;
   technologies: string[];
-  image: string; // emoji or URL
+  icon: string;
   status: ProjectStatus;
   category: ProjectCategory;
   featured?: boolean;
@@ -29,7 +29,7 @@ export interface FeaturedProject {
   title: string;
   impact: string;
   technologies: string[];
-  emoji: string;
+  icon: string;
   liveUrl?: string;
   sourceUrl?: string;
 }
@@ -79,9 +79,9 @@ export const profile = {
     ],
     categories: [
       {
+        id: "frontend",
         label: "Frontend",
-        icon: "🎨",
-        color: "indigo",
+        icon: "frontend",
         skills: [
           "React 19",
           "Next.js",
@@ -92,9 +92,9 @@ export const profile = {
         ],
       },
       {
+        id: "backend",
         label: "Backend & Databases",
-        icon: "🗄️",
-        color: "violet",
+        icon: "backend",
         skills: [
           "Node.js",
           "Express.js",
@@ -106,9 +106,9 @@ export const profile = {
         ],
       },
       {
+        id: "ai",
         label: "AI & Agentic Engineering",
-        icon: "🤖",
-        color: "purple",
+        icon: "ai",
         skills: [
           "LangGraph",
           "RAG & Agentic RAG",
@@ -119,9 +119,9 @@ export const profile = {
         ],
       },
       {
+        id: "tools",
         label: "Tools & Deployment",
-        icon: "⚙️",
-        color: "fuchsia",
+        icon: "tools",
         skills: ["Git / GitHub", "Electron", "Capacitor", "Stripe", "Clerk"],
       },
     ],
@@ -160,7 +160,7 @@ export const profile = {
   services: [
     {
       id: "fullstack-erp",
-      icon: "🌐",
+      icon: "globe",
       badge: "Core Engineering",
       title: "Full-Stack Web & ERP Systems",
       description:
@@ -184,7 +184,7 @@ export const profile = {
     },
     {
       id: "saas-engineering",
-      icon: "⚡",
+      icon: "zap",
       badge: "Scale & Revenue",
       title: "SaaS Product Engineering",
       description:
@@ -206,7 +206,7 @@ export const profile = {
     },
     {
       id: "ai-agents-rag",
-      icon: "🤖",
+      icon: "bot",
       badge: "AI-Native Systems",
       title: "AI Agents, RAG & Workflow Automation",
       description:
@@ -244,7 +244,7 @@ export const profile = {
         "Clerk",
         "Stripe",
       ],
-      image: "🎙️",
+      icon: "mic",
       status: "Completed" as ProjectStatus,
       category: "AI & Agents" as ProjectCategory,
       featured: true,
@@ -263,7 +263,7 @@ export const profile = {
         "Capacitor",
         "TypeScript",
       ],
-      image: "🏗️",
+      icon: "building",
       status: "Completed" as ProjectStatus,
       category: "SaaS & Full-Stack" as ProjectCategory,
       featured: true,
@@ -275,7 +275,7 @@ export const profile = {
       description:
         "AI-powered travel planning and booking assistant designed to generate personalized itineraries and streamline trip discovery with modern web architecture.",
       technologies: ["Next.js", "TypeScript", "Tailwind CSS", "LLM / AI"],
-      image: "✈️",
+      icon: "compass",
       status: "Completed" as ProjectStatus,
       category: "AI & Agents" as ProjectCategory,
       featured: true,
@@ -293,7 +293,7 @@ export const profile = {
         "MongoDB",
         "Electron",
       ],
-      image: "🐾",
+      icon: "activity",
       status: "Completed" as ProjectStatus,
       category: "SaaS & Full-Stack" as ProjectCategory,
       sourceUrl: "https://github.com/salama05/veterinary-dashboard",
@@ -313,7 +313,7 @@ export const profile = {
         "Clerk",
         "Stripe",
       ],
-      emoji: "🎙️",
+      icon: "mic",
       sourceUrl: "https://github.com/salama05/AI-Voice-Agent",
     },
     {
@@ -329,7 +329,7 @@ export const profile = {
         "Capacitor",
         "TypeScript",
       ],
-      emoji: "🏗️",
+      icon: "building",
       liveUrl: "https://salama-erp-mu.vercel.app/",
     },
     {
@@ -338,7 +338,7 @@ export const profile = {
       impact:
         "AI-powered travel planning and booking assistant designed to generate personalized itineraries and streamline trip discovery with modern web architecture.",
       technologies: ["Next.js", "TypeScript", "Tailwind CSS", "LLM / AI"],
-      emoji: "✈️",
+      icon: "compass",
       sourceUrl: "https://github.com/salama05/Salama-AI-Travel",
     },
     {
@@ -353,7 +353,7 @@ export const profile = {
         "MongoDB",
         "Electron",
       ],
-      emoji: "🐾",
+      icon: "activity",
       sourceUrl: "https://github.com/salama05/veterinary-dashboard",
     },
   ] as FeaturedProject[],

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
+import { ChatBubbleIcon, CloseIcon, SendIcon } from "./Icons";
 
 type Message = { role: "user" | "assistant"; content: string };
 
@@ -127,18 +128,18 @@ export default function ChatWidget() {
   return (
     <>
       {open && (
-        <div className="fixed bottom-20 right-4 z-50 flex h-[32rem] max-h-[calc(100vh-7rem)] w-88 max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl">
-          <div className="bg-indigo-600 px-4 py-3 text-white">
+        <div className="fixed bottom-20 end-4 z-50 flex h-[32rem] max-h-[calc(100vh-7rem)] w-88 max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+          <div className="bg-primary px-4 py-3 text-white">
             <p className="text-sm font-semibold">Salama Web Assistant</p>
-            <p className="text-xs opacity-80">Ask about projects, services, or start a project</p>
+            <p className="text-xs text-slate-200">Ask about projects, services, or start a project</p>
           </div>
 
           <div className="flex-1 space-y-3 overflow-y-auto p-3">
             <Bubble role="assistant">
-              <p dir="ltr" lang="en" className="text-left">
+              <p dir="ltr" lang="en" className="text-start">
                 Hi! I&apos;m the Salama Web assistant. Ask me about Salama Web&apos;s projects and services, or tell me about your project.
               </p>
-              <p dir="rtl" lang="ar" className="text-right mt-2 font-arabic leading-relaxed">
+              <p dir="rtl" lang="ar" className="text-start mt-2 font-arabic">
                 مرحباً! أنا مساعد <bdi dir="ltr">Salama Web</bdi>. اسألني عن مشاريع وخدمات{" "}
                 <bdi dir="ltr">Salama Web</bdi>، أو أخبرني عن مشروعك.
               </p>
@@ -155,28 +156,33 @@ export default function ChatWidget() {
                 <p dir="auto">…</p>
               </Bubble>
             )}
-            {error && <p className="text-center text-xs text-red-600">{error}</p>}
+            {error && (
+              <p className="rounded-lg border border-accent-border bg-accent-light px-3 py-1.5 text-center text-xs font-medium text-slate-900">
+                {error}
+              </p>
+            )}
             <div ref={endRef} />
           </div>
 
-          <form onSubmit={handleSubmit} className="flex gap-2 border-t border-gray-200 p-3">
+          <form onSubmit={handleSubmit} className="flex gap-2 border-t border-slate-200 p-3">
             <input
-              dir={input ? "auto" : isArabicActive ? "rtl" : "auto"}
+              dir="auto"
               lang={isArabicActive ? "ar" : undefined}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               maxLength={2000}
               placeholder={isArabicActive ? "اكتب رسالتك..." : "Type your message..."}
-              className={`min-w-0 flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-indigo-500 ${
+              className={`min-w-0 flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none focus:border-primary ${
                 isArabicActive ? "font-arabic" : ""
               }`}
             />
             <button
               type="submit"
               disabled={loading || !input.trim()}
-              className="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white disabled:opacity-50"
+              aria-label="Send message"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary p-2.5 text-white hover:bg-primary-hover transition-colors disabled:opacity-50"
             >
-              Send
+              <SendIcon size={16} />
             </button>
           </form>
         </div>
@@ -186,9 +192,9 @@ export default function ChatWidget() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close chat" : "Open chat"}
-        className="fixed bottom-4 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-indigo-600 text-2xl text-white shadow-lg hover:bg-indigo-700"
+        className="fixed bottom-4 end-4 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white shadow-lg hover:bg-primary-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
       >
-        {open ? "✕" : "💬"}
+        {open ? <CloseIcon size={20} /> : <ChatBubbleIcon size={24} />}
       </button>
     </>
   );
@@ -200,8 +206,8 @@ function Bubble({ role, children }: { role: "user" | "assistant"; children: Reac
     <div className={`flex ${isUser ? "justify-end" : "justify-start"}`}>
       <div
         dir="auto"
-        className={`max-w-[85%] break-words rounded-2xl px-3 py-2 text-sm ${
-          isUser ? "bg-indigo-600 text-white" : "bg-gray-100 text-gray-900"
+        className={`max-w-[85%] break-words rounded-2xl px-3.5 py-2.5 text-sm ${
+          isUser ? "bg-primary text-white" : "bg-slate-100 text-slate-900"
         }`}
       >
         {children}
@@ -227,7 +233,7 @@ function BidiText({ text }: { text: string }) {
             key={index}
             dir={dir}
             lang={isRtl ? "ar" : undefined}
-            className={`${isRtl ? "text-right font-arabic leading-relaxed" : "text-left"} ${
+            className={`text-start ${isRtl ? "font-arabic" : ""} ${
               index > 0 && lines[index - 1].trim() !== "" ? "mt-1" : ""
             }`}
           >

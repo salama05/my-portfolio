@@ -11,6 +11,7 @@ type ButtonProps = {
   ariaLabel?: string;
   onClick?: () => void;
   disabled?: boolean;
+  type?: "button" | "submit" | "reset";
   target?: string;
   rel?: string;
 };
@@ -26,22 +27,23 @@ export function Button({
   className,
   size = "lg",
   variant = "filled",
-  color = "amber",
+  color = "primary",
   ariaLabel,
   onClick,
   disabled,
+  type = "button",
   target,
   rel,
 }: ButtonProps) {
   const sizeClasses =
     size === "lg"
-      ? "text-base px-8 py-3.5 rounded-full"
+      ? "text-base px-7 py-3 rounded-full"
       : size === "md"
-      ? "text-sm px-6 py-3 rounded-full"
+      ? "text-sm px-5 py-2.5 rounded-full"
       : "text-sm px-4 py-2 rounded-full";
 
   const base = cx(
-    "inline-flex items-center justify-center font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-95",
+    "inline-flex items-center justify-center gap-2 font-semibold leading-snug transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-95",
     sizeClasses,
     disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"
   );
@@ -50,32 +52,31 @@ export function Button({
   if (variant === "filled") {
     if (color === "white") {
       palette = cx(
-        "bg-white text-indigo-700 hover:bg-indigo-50 shadow-lg hover:shadow-indigo-200/50",
-        "border border-white/20",
-        "focus-visible:ring-white hover:-translate-y-0.5"
+        "bg-white text-slate-900 hover:bg-slate-100 shadow-sm",
+        "border border-slate-200",
+        "hover:-translate-y-0.5"
       );
     } else if (color === "amber") {
       palette = cx(
-        "bg-amber-400 text-gray-950 hover:bg-amber-300 shadow-lg hover:shadow-amber-300/50",
-        "focus-visible:ring-amber-400 hover:-translate-y-0.5"
+        "bg-accent text-slate-950 hover:bg-accent-hover shadow-sm",
+        "focus-visible:ring-accent hover:-translate-y-0.5"
       );
-    } else if (color === "primary") {
+    } else {
       palette = cx(
-        "bg-gradient-to-r from-indigo-600 to-purple-600 text-white hover:from-indigo-500 hover:to-purple-500",
-        "shadow-lg hover:shadow-indigo-300/40",
-        "focus-visible:ring-indigo-500 hover:-translate-y-0.5"
+        "bg-primary text-white hover:bg-primary-hover",
+        "shadow-sm hover:shadow-md hover:-translate-y-0.5"
       );
     }
   } else if (variant === "outline") {
     if (color === "outline-white") {
       palette = cx(
-        "bg-transparent text-white border-2 border-white/70 hover:bg-white/10 hover:border-white",
-        "focus-visible:ring-white hover:-translate-y-0.5"
+        "bg-transparent text-white border border-slate-600 hover:bg-slate-800 hover:border-slate-400",
+        "hover:-translate-y-0.5"
       );
     } else {
       palette = cx(
-        "bg-transparent text-indigo-600 border-2 border-indigo-500 hover:bg-indigo-600 hover:text-white",
-        "focus-visible:ring-indigo-500 hover:-translate-y-0.5"
+        "bg-transparent text-slate-700 border border-slate-300 hover:border-primary hover:text-primary hover:bg-primary-light",
+        "hover:-translate-y-0.5"
       );
     }
   }
@@ -106,7 +107,7 @@ export function Button({
 
   return (
     <button
-      type="button"
+      type={type}
       className={classes}
       aria-label={ariaLabel}
       onClick={onClick}
