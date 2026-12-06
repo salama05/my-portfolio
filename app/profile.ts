@@ -268,6 +268,7 @@ export const profile = {
       category: "SaaS & Full-Stack" as ProjectCategory,
       featured: true,
       liveUrl: "https://salama-erp-mu.vercel.app/",
+      sourceUrl: "https://github.com/salama05/salama-erp",
     },
     {
       id: 3,
@@ -332,6 +333,7 @@ export const profile = {
       ],
       icon: "building",
       liveUrl: "https://salama-erp-mu.vercel.app/",
+      sourceUrl: "https://github.com/salama05/salama-erp",
     },
     {
       id: 3,
