@@ -296,7 +296,8 @@ export const profile = {
       icon: "activity",
       status: "Completed" as ProjectStatus,
       category: "SaaS & Full-Stack" as ProjectCategory,
-      sourceUrl: "https://github.com/salama05/veterinary-dashboard",
+      liveUrl: "https://salamavet.vercel.app/",
+      sourceUrl: "https://github.com/salama05/salama-vet",
     },
   ] as ProjectItem[],
   featuredProjects: [
@@ -354,7 +355,8 @@ export const profile = {
         "Electron",
       ],
       icon: "activity",
-      sourceUrl: "https://github.com/salama05/veterinary-dashboard",
+      liveUrl: "https://salamavet.vercel.app/",
+      sourceUrl: "https://github.com/salama05/salama-vet",
     },
   ] as FeaturedProject[],
   footer: {
